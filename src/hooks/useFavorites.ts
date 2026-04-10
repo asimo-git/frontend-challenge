@@ -5,7 +5,8 @@ const STORAGE_KEY = "favorites";
 export function useFavorites() {
     const [favorites, setFavorites] = useState<string[]>(() => {
         try {
-            return JSON.parse(localStorage.getItem(STORAGE_KEY)) ?? [];
+            const raw = localStorage.getItem(STORAGE_KEY);
+            return raw ? JSON.parse(raw) : [];
         } catch {
             return [];
         }
